@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mydeployment
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      objtype: deployment
+  template:
+    metadata:
+      labels:
+        objtype: deployment
+    spec:
+      containers:
+        - name: c00
+          image: ubuntu
+          command: ["/bin/bash", "-c", "while true; do echo Hello-Subba; sleep 10; done"]
+          resources:
+            requests:
+              cpu: "200m"
+

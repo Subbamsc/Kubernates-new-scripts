@@ -1,0 +1,17 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: myjob
+spec:
+  parallelism: 5
+  template:
+    metadata:
+      labels:
+        job: myjob
+    spec:
+      containers:
+        - name: mycont
+          image: ubuntu
+          command: ["/bin/bash", "-c", "echo Hello Subba; sleep 15"]
+      restartPolicy: Never
+

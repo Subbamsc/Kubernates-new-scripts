@@ -1,0 +1,15 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: myjob
+spec:
+  schedule: "* * * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+          - name: c01
+            image: ubuntu
+            command: ["/bin/bash", "-c", "echo Hello Subba; sleep 10"]
+          restartPolicy: Never
